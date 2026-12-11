@@ -1,34 +1,73 @@
-**Name: Itisha Maheshwari**\
-**Reg No: 23BCE10851**\
-**Application no: IN26011626**\
-**Batch Number: 1(A)**
+# Position Salary Prediction: Polynomial Regression
 
-# AI-ML-Assignment-3
-Salary Prediction using Polynomial Regression
-# Position Salaries - Polynomial Regression
+A Polynomial Regression model that estimates employee salary from position level. Because salary does not grow linearly with level, a polynomial model is used to capture the non-linear relationship.
 
 ## Objective
-The objective of this project is to develop a Polynomial Regression model to estimate the salary of employees based on their position level. Since the relationship between position level and salary is non-linear, a polynomial approach is used to accurately predict compensation.
 
-## Dataset Link
-[Position Salaries Dataset on Kaggle](https://www.kaggle.com/datasets/akram24/position-salaries)
+Build a Polynomial Regression model (degree 3) to predict salary from position level, and show why a non-linear model is needed for this data.
 
-## Libraries Used
-* **Pandas**: For data loading, manipulation, and analysis.
-* **NumPy**: For numerical operations and generating grid values for smooth plotting.
-* **Scikit-Learn (sklearn)**: For model building (`LinearRegression`, `PolynomialFeatures`), data splitting (`train_test_split`), and evaluation metrics.
-* **Matplotlib**: For visualizing the original data points and the polynomial regression curve.
+## Dataset
+
+- **Source:** [Kaggle: Position Salaries](https://www.kaggle.com/datasets/akram24/position-salaries)
+- **Input feature:** `Level` (position level, 1 to 10)
+- **Target variable:** `Salary`
+- **Size:** 10 records, one per position
 
 ## Methodology
-1. **Data Understanding**: Loaded the dataset to identify the input feature (`Level`) and target variable (`Salary`).
-2. **Data Preprocessing**: Checked for missing values and split the dataset into training (80%) and testing (20%) sets.
-3. **Model Development**: Transformed the input feature into polynomial features (Degree = 3) using `PolynomialFeatures` and trained a `LinearRegression` model on this transformed data.
-4. **Model Evaluation**: Assessed the model's performance using Mean Absolute Error (MAE), Mean Squared Error (MSE), and $R^2$ Score. Visualized the fit using a scatter plot overlaid with the polynomial curve.
+
+### 1. Data Understanding
+Loaded the dataset and identified `Level` as the input feature and `Salary` as the target.
+
+### 2. Preprocessing
+- Checked for missing values.
+- Split the data into 80% training and 20% testing sets.
+
+### 3. Model Development
+- Transformed `Level` into polynomial features (degree 3) using `PolynomialFeatures`.
+- Trained a `LinearRegression` model on the transformed features.
+
+### 4. Evaluation
+- Evaluated with Mean Absolute Error (MAE), Mean Squared Error (MSE), and R² score.
+- Visualized the fit by plotting the polynomial curve over the original data points.
 
 ## Results
-The Polynomial Regression model (Degree = 3) fits the dataset significantly better than a standard linear model. 
-* The curve accurately tracks the relatively flat trajectory of lower-level salaries and perfectly captures the steep, exponential-like increase for executive positions (Levels 8-10). 
-* Evaluation metrics confirm that the polynomial model explains a high amount of the variance in the target variable, making it highly accurate for interpolation within the 1-10 level range.
 
-## Conclusion
-The project successfully demonstrates the necessity of Polynomial Regression for non-linear datasets. Standard Linear Regression would heavily underfit this data, resulting in large prediction errors for higher levels. By adding polynomial terms, the regression line bends to capture the true exponential nature of corporate compensation structures. This flexibility makes Polynomial Regression an ideal and effective choice for predicting these position salaries.
+| Metric | Value |
+|---|---|
+| MAE | `<your value>` |
+| MSE | `<your value>` |
+| R² | `<your value>` |
+
+<!-- Add your plot: ![Polynomial Regression Fit](./polynomial_fit.png) -->
+
+**Observations**
+- The polynomial curve follows the relatively flat salaries at lower levels and the steep rise at the senior levels (roughly levels 8 to 10).
+- A straight line cannot follow this shape and would underfit, leading to large errors at the higher levels.
+- Predictions are only reliable for interpolation within the observed range of levels 1 to 10.
+
+## Limitations
+
+- **Very small dataset:** with only 10 records, an 80/20 split leaves just 2 test points, so test metrics are noisy and should not be over-interpreted.
+- **Overfitting risk:** a degree-3 polynomial fitted to so few points can follow the data closely without generalizing well.
+- **No extrapolation:** polynomial models can behave unpredictably outside the training range, so levels beyond 10 should not be predicted with this model.
+
+## Future Work
+
+- Compare polynomial degrees (for example 2 to 5) and choose the degree using cross-validation instead of a single split.
+- Compare against Linear Regression and a tree-based model on the same data.
+- Add regularization (Ridge) to reduce overfitting at higher degrees.
+
+## Tech Stack
+
+Python, pandas, NumPy, scikit-learn, Matplotlib
+
+## How to Run
+
+```bash
+git clone <repository-url>
+cd <repository-folder>
+pip install pandas numpy scikit-learn matplotlib
+jupyter notebook
+```
+
+Download the dataset from the Kaggle link above and place it in the project folder before running the notebook.
